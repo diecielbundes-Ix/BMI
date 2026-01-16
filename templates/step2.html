@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator - Your Health</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="split-layout">
+    <div class="split-screen">
+        <div class="split-left animated fadeIn">
+            <div style="position: absolute; top: 30px; left: 8%; font-weight: 900; font-size: 24px;">BMI.</div>
+            
+            <h1>Step 2 & Results</h1>
+            <p class="subtext">Enter your measurements to see your BMI.</p>
+            
+            <form method="POST">
+                <div class="form-row">
+                    <div class="form-column animated slideUp delay-1">
+                        <label class="haze-label">Weight (kg)</label>
+                        <input type="number" step="0.1" name="weight" class="haze-input" required value="{{ request.form.weight if request.form.weight else '' }}">
+                    </div>
+                    <div class="form-column animated slideUp delay-2">
+                        <label class="haze-label">Height (m)</label>
+                        <input type="number" step="0.01" name="height" class="haze-input" required value="{{ request.form.height if request.form.height else '' }}">
+                    </div>
+                </div>
+                
+                <button type="submit" class="haze-btn animated slideUp delay-3">Calculate</button>
+            </form>
+
+            {% if bmi %}
+            <div class="results-container animated fadeIn delay-4">
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 40px 0;">
+                <h2>Your Results</h2>
+                <div class="haze-form-group">
+                    <label class="haze-label">Body Mass Index</label>
+                    <div class="result-card">
+                        <div class="result-value">{{ "%.1f"|format(bmi) }}</div>
+                    </div>
+                </div>
+                <div class="haze-form-group">
+                    <label class="haze-label">Category</label>
+                    <div class="category-badge" style="background-color: {{ category_color }};">{{ category }}</div>
+                </div>
+                <a href="{{ url_for('clear') }}" class="haze-btn-secondary">Start Over</a>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="split-right animated fadeIn delay-1">
+            <div class="circle-decoration animated slideUp delay-2">
+                <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+            </div>
+            <h2 class="animated slideUp delay-3">Health Insights</h2>
+            <p class="animated slideUp delay-4">
+                {% if category %}
+                    A healthy BMI is typically between 18.5 and 24.9. Your result is <strong>{{ category }}</strong>.
+                {% else %}
+                    Enter your details to get instant feedback on your body mass index.
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</body>
+</html>

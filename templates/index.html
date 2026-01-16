@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing-body">
+    <div class="landing-nav animated fadeIn">
+        <div class="landing-logo">BMI.</div>
+        <div class="landing-links">
+            <a href="#">About</a>
+            <a href="#">Github</a>
+        </div>
+    </div>
+
+    <div class="hero-container">
+        <h1 class="hero-title animated slideUp">BMI.</h1>
+        <div class="hero-subtitle animated slideUp delay-1">Your Personal Health Tracker</div>
+        
+        <div class="hero-action animated slideUp delay-2">
+            <a href="{{ url_for('step1') }}" class="hero-btn">Start Calculation</a>
+        </div>
+    </div>
+
+    <div class="page-indicator animated fadeIn delay-3">GROUP 06</div>
+
+    <div class="social-links animated fadeIn delay-3">
+        <a href="#">IG</a>
+        <a href="#">TW</a>
+        <a href="#">FB</a>
+    </div>
+</body>
+</html>

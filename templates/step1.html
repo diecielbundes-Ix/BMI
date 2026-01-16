@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator - Step 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="split-layout">
+    <div class="split-screen">
+        <div class="split-left animated fadeIn">
+            <div style="position: absolute; top: 30px; left: 8%; font-weight: 900; font-size: 24px;">BMI.</div>
+            
+            <h1>Hello!</h1>
+            <p class="subtext">Welcome to BMI Calculator. Start your health journey.</p>
+            
+            <form method="POST">
+                <div class="haze-form-group">
+                    <input type="text" id="name" name="name" class="haze-input" placeholder="Your Name" required>
+                </div>
+                
+                <button type="submit" class="haze-btn">Next Step</button>
+                
+                <div class="haze-footer">
+                    Don't have an account? <a href="#">Sign up</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="split-right animated fadeIn delay-1">
+            <div class="circle-decoration animated slideUp delay-2">
+                <!-- Simple SVG Icon for health/person -->
+                <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+            </div>
+            <h2 class="animated slideUp delay-3">Health is Wealth</h2>
+            <p class="animated slideUp delay-4">
+                "Go anywhere you want in a Galaxy full of wonders! Track your body mass index today."
+            </p>
+        </div>
+    </div>
+</body>
+</html>
